@@ -17,14 +17,53 @@
 }
 
 .header {
+    display: grid;
     grid-area: header;
     background-color: var(--header-color);
-    grid-template-rows: 1fr 60%;
-    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 40%;
     grid-template-areas:
     "searchbar profile"
     "welcome actions"
 }
+
+/* Header CSS */
+.searchbar{
+    grid-area: searchbar;
+    display: flex;
+    align-items: center;
+}
+
+
+.searchbar input {
+  font-size: 16px;
+}
+
+.searchbar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.searchbar button img {
+  width: 20px;
+  height: 20px;
+}
+
+.profile{
+    grid-area: profile;
+}
+
+.welcome{
+    grid-area: welcome;
+}
+
+.actions{
+    grid-area: actions;
+}
+
+/* Sidebar CSS */
 
 .sidebar-list li img {
     filter: invert(100%);
@@ -69,6 +108,8 @@ li {
     font-size: var(--sidebar-header-font-size);
 
 }
+
+/* Main Area CSS */
 
 .main-content {
     grid-area: main;
