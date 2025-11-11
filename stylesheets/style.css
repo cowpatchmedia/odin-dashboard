@@ -1,3 +1,9 @@
+:root {
+    --primary-color: rgb(245, 245, 220);
+    --header-color: #FFFDD0;
+    --sidebar-color: #630000;
+}
+
 .container {
     display: grid;
     height: 100vh;
@@ -10,15 +16,37 @@
 
 .header {
     grid-area: header;
-    background-color: blue;
+    background-color: var(--header-color);
+}
+
+.sidebar-list li img {
+    filter: invert(100%);
 }
 
 .main-content {
     grid-area: main;
-    background-color: red;
+    background-color: var(--primary-color);
 }
 
 .sidebar {
     grid-area: sidebar;
-    background-color: green;
+    background-color: var(--sidebar-color);
+    color: var(--primary-color);
+}
+
+ul,
+li {
+    list-style-type: none;
+}
+
+.sidebar-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.sidebar-list li img {
+    height: 1em;
+    width: auto;
 }
