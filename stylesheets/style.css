@@ -1,3 +1,4 @@
+/* root elements are declared variables */
 :root {
     --primary-color: rgb(245, 245, 220);
     --header-color: #FFFDD0;
@@ -8,8 +9,10 @@
     --padding-right-side: 20px;
 }
 
+/* container is a grid with 3 main html elements (sidebar, header, main content) */
 .container {
     display: grid;
+    /* grid template. sidebar to auto to allow scrolling function. header has minmax with main content taking up remainder of screen. */
     grid-template-rows: auto 1fr;
     grid-template-columns: minmax(200px, 20%) 1fr;
     grid-template-areas: 
@@ -20,6 +23,7 @@
 
 .header {
     display: grid;
+    /* header is a grid to align all 4 different items*/
     grid-area: header;
     background-color: var(--header-color);
     grid-template-rows: 40% 60%;
@@ -27,16 +31,19 @@
     grid-template-areas:
     "searchbar profile"
     "welcome actions";
+    /* padding on left to seperate from sidebar*/
     padding-left: 20px;
     border-bottom: 2px solid rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
+    /* z index so that it is above the main content when scrolling while sticky.*/
     z-index: 10;
 }
 
 /* Header CSS */
 .searchbar{
     grid-area: searchbar;
+    /* flex to align searchbar and search icon. */
     display: flex;
     align-items: center;
 }
@@ -62,17 +69,18 @@
 
 .welcome{
     grid-area: welcome;
+    /* flexbox to format the profile picture and welcome message */
     display: flex;
     align-items: flex-end;
-    gap: 15px;
+    gap: 15px; 
     padding: 10px;
 }
 
 .welcome-picture img {
     height: 60px;
     width: 60px;
+    /* 50% to make rounded profile picture*/
     border-radius: 50%;
-    /* padding: 10px; */
 }
 
 .welcome-text {
@@ -123,6 +131,7 @@
 }
 
 .actions{
+    /* flex to align items on right side of screen*/
     grid-area: actions;
     display: flex;
     justify-content: flex-end;
@@ -152,7 +161,8 @@
 .sidebar {
     grid-area: sidebar;
     background-color: var(--sidebar-color);
-    height: 100vh;
+    /* change view height and sticky and overflow-y to make sidebar stay on screen */
+    height: 100vh; 
     position: sticky;
     top: 0;
     overflow-y: auto;
@@ -164,6 +174,7 @@ li {
     color: var(--primary-color);
 
 }
+
 .sidebar-list {
     display: flex;
     flex-direction: column;
@@ -176,6 +187,7 @@ li {
 
 
 .sidebar-list li {
+    /* flex so icons are next to wording*/
     display: flex;
     align-items: center;
     gap: 8px;
@@ -242,7 +254,7 @@ li {
     left: 0;
     width: 6px; /* thickness of the accent */
     height: 100%;
-    background-color: #ffd9008f; /* change to any accent color */
+    background-color: #ffd9008f; 
     border-top-left-radius: 10px; /* match card border radius */
     border-bottom-left-radius: 10px;
 }
@@ -259,6 +271,8 @@ li {
     margin-top: 20px;
 }
 
+
+/* hover and image for bottom right card content.*/
 .card-icons img {
     width: 10px;
     height: 20px;

@@ -9,8 +9,10 @@
 </head>
 
 <body>
+    <!-- the container is essentially the body. it has 3 parts: sidebar, header and main content to make up the html elements. -->
     <div class="container">
         <div class="header">
+            <!-- Use form for searchbar -->
             <form class="searchbar">
                 <input type="text" placeholder="Search..." name="search">
                 <button type="submit">
@@ -32,6 +34,7 @@
                 <div class="welcome-picture">
                     <img src="media/seal.jpg" alt="Seal Icon">
                 </div>
+                <!-- welcome text split into two sections for easier css styling.-->
                 <div class="welcome-text">
                     <div class="welcome-intro">
                         <br>Hi there,
@@ -49,11 +52,14 @@
         </div>
 
         <div class="main-content">
+            <!-- split main intro into it's own html element for styling-->
             <div class="main-intro">
                 Your Projects
             </div>
+            <!-- cards all get their own dedicated container-->
             <div class="main-cards-container">
                 <div class="main-cards">
+                    <!-- all 12 cards are the same-->
                     <div class="card-title">
                         Main title
                     </div>
@@ -242,6 +248,7 @@
                     <img src="media/dashboard.svg" alt="Dashboard Icon">Dashboard
                 </li>
                 <p></p>
+                <!-- source items embedded in list item for clickable icons-->
                 <li><img src="media/home.svg" alt="Home Icon">Home</li>
                 <li><img src="media/profile.svg" alt="Profile Icon">Profile</li>
                 <li><img src="media/message.svg" alt="Messages Icon">Messages</li>
