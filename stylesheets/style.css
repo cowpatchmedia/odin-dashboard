@@ -4,6 +4,8 @@
     --sidebar-color: #630000;
     --sidebar-font-size: 20px;
     --sidebar-header-font-size: 24px;
+    --button-font-size: 16px;
+    --padding-right-side: 20px;
 }
 
 .container {
@@ -14,13 +16,14 @@
     grid-template-areas: 
     "sidebar header"
     "sidebar main";
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
 .header {
     display: grid;
     grid-area: header;
     background-color: var(--header-color);
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: 1fr 40%;
     grid-template-columns: 1fr 40%;
     grid-template-areas:
     "searchbar profile"
@@ -34,33 +37,78 @@
     align-items: center;
 }
 
-
 .searchbar input {
   font-size: 16px;
+  border-radius: 6px;
+  outline: none;
+  border-color: var(--sidebar-color);
 }
 
 .searchbar button {
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
+  padding-left: 5px;
 }
 
 .searchbar button img {
-  width: 20px;
-  height: 20px;
-}
-
-.profile{
-    grid-area: profile;
+  width: 24px;
+  height: 24px;
 }
 
 .welcome{
     grid-area: welcome;
 }
 
+.searchbar,
+.welcome {
+    padding-left: 5px;
+}
+
+.profile{
+    grid-area: profile;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-right: var(--padding-right-side);
+}
+
+.profile button img {
+  width: 24px;
+  height: 24px;
+}
+
+.profile button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-picture img {
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+}
+
 .actions{
     grid-area: actions;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    padding-right: var(--padding-right-side);
+}
+
+.actions button {
+    background-color: var(--sidebar-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 8px 16px;
+    font-size: var(--button-font-size);
+    border-radius: 20px;
+    font-weight: 900;
+    cursor: pointer;
 }
 
 /* Sidebar CSS */
@@ -96,6 +144,7 @@ li {
     align-items: center;
     gap: 8px;
     font-size: var(--sidebar-font-size);
+    cursor: pointer;
 }
 
 .sidebar-list li img {
