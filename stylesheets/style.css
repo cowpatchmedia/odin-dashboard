@@ -10,8 +10,7 @@
 
 .container {
     display: grid;
-    height: 100vh;
-    grid-template-rows: minmax(100px, 20%) 80%;
+    grid-template-rows: auto 1fr;
     grid-template-columns: minmax(200px, 20%) 1fr;
     grid-template-areas: 
     "sidebar header"
@@ -149,6 +148,10 @@
 .sidebar {
     grid-area: sidebar;
     background-color: var(--sidebar-color);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
 }
 
 ul,
@@ -198,6 +201,7 @@ li {
     grid-template-areas: 
     "intro"
     "cards";
+    /* margin-left: 20% */
 }
 
 .main-intro {
